@@ -379,7 +379,7 @@
 
     <!-- 動きをつけるJavaScript -->
     <script>
-　　　　const GAS_URL = "https://script.google.com/macros/s/AKfycbyY3XGtmP4LZJUi3ouNCDYmoQTwHcjV_QRXgSC92-uTffoUpa4hmZfHB-cv0R5BWdBnZA/exec";
+　　　　const GAS_URL = "https://script.google.com/macros/s/AKfycbx7AfHpKRVsHkAqs_gXtHyHC1zRtDpnchIwDQGiqK6jj0MhHseQHKM0QIqNaYjdAzUc-Q/exec";
 
         // 9つのつぶつぶメニューの開閉処理
         const launcherBtn = document.getElementById("appLauncherBtn");
@@ -397,21 +397,26 @@
             e.stopPropagation();
         });
 
-        // 検索送信処理
-        document.getElementById("searchForm").addEventListener("submit", function(e) {
-            e.preventDefault();
-            const query = document.getElementById("queryInput").value.trim();
-            if (!query) return;
+  // 検索送信処理
+  document.getElementById("searchForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const query = document.getElementById("queryInput").value.trim();
+    if (!query) return;
 
-            window.open(`https://google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+    // 送信するGoogle検索のURLを作成
+    const searchUrl = `https://google.com/search?q=${encodeURIComponent(query)}`;
 
-            fetch(`${GAS_URL}?keyword=${encodeURIComponent(query)}`, {
-                method: "GET",
-                mode: "cors"
-            }).catch((error) => console.error("GAS送信エラー:", error));
-            
-            document.getElementById("queryInput").value = "";
-        });
-    </script>
+    // 新しいタブでGoogle検索を開く
+    window.open(searchUrl, '_blank');
+
+    // GASへkeywordとurlの両方を送る（&url= を追加）
+    fetch(`${GAS_URL}?keyword=${encodeURIComponent(query)}&url=${encodeURIComponent(searchUrl)}`, {
+      method: "GET",
+      mode: "cors"
+    }).catch((error) => console.error("GAS送信エラー:", error));
+
+    document.getElementById("queryInput").value = "";
+  });
+</script>
 </body>
 </html>
